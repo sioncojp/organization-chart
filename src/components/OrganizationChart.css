@@ -1,0 +1,298 @@
+:root {
+  --organization-chart-line: #14b8a6;
+  --organization-chart-line-width: 1.5px;
+  --organization-chart-box-border: #d4d4d8;
+  --organization-chart-box-bg: #ffffff;
+  --organization-chart-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  --organization-chart-text: #1f2937;
+  --organization-chart-text-muted: #475569;
+  --organization-chart-bg: #f8fafc;
+  --organization-chart-radius: 8px;
+  --organization-chart-box-width: 140px;
+  --organization-chart-connector-width: 28px;
+  --organization-chart-trunk-height: 14px;
+}
+
+.organization-chart-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP",
+    "Segoe UI", sans-serif;
+  color: var(--organization-chart-text);
+  background: var(--organization-chart-bg);
+  padding: 32px;
+  overflow-x: auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.organization-chart-meta {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 28px;
+  color: var(--organization-chart-text-muted);
+}
+
+.organization-chart {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 100%;
+}
+
+/* ===========================
+   Boxes
+   =========================== */
+
+.organization-chart-box {
+  width: var(--organization-chart-box-width);
+  min-height: 36px;
+  border: 1px solid var(--organization-chart-box-border);
+  background: var(--organization-chart-box-bg);
+  border-radius: var(--organization-chart-radius);
+  box-shadow: var(--organization-chart-box-shadow);
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--organization-chart-text);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: box-shadow 0.18s ease, transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.organization-chart-box:hover {
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06),
+    0 8px 16px rgba(15, 23, 42, 0.08);
+  border-color: var(--organization-chart-line);
+  transform: translateY(-1px);
+}
+
+.organization-chart-box--executive {
+  width: 150px;
+  font-size: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+}
+
+.organization-chart-box--department {
+  width: 150px;
+  font-size: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+  background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+  border-color: #99f6e4;
+  color: #0f766e;
+}
+
+.organization-chart-box__line {
+  display: block;
+}
+
+/* ===========================
+   Top section (root + executives)
+   =========================== */
+
+.organization-chart-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.organization-chart-top__v-line {
+  width: var(--organization-chart-line-width);
+  height: 22px;
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+.organization-chart-top__exec-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  position: relative;
+}
+
+.organization-chart-top__exec-row::before {
+  /* Horizontal bar connecting executive boxes at top */
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 25%;
+  right: 25%;
+  height: var(--organization-chart-line-width);
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+.organization-chart-top__exec-row > .organization-chart-box {
+  position: relative;
+}
+
+.organization-chart-top__exec-row > .organization-chart-box::before {
+  /* Vertical drop from horizontal bar to each box */
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: var(--organization-chart-line-width);
+  height: 12px;
+  background: var(--organization-chart-line);
+  transform: translateX(-50%);
+}
+
+/* ===========================
+   Department row (bus line + dept cols)
+   =========================== */
+
+.dept-row {
+  display: flex;
+  align-items: flex-start;
+  /* No gap so bus segments connect */
+}
+
+.dept-col {
+  flex: 1 1 0;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dept-bus-row {
+  width: 100%;
+  height: var(--organization-chart-line-width);
+  display: flex;
+}
+
+.dept-bus-half {
+  flex: 1 1 0;
+  height: var(--organization-chart-line-width);
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+.dept-bus-half.is-transparent {
+  background: transparent;
+}
+
+.dept-drop-line {
+  width: var(--organization-chart-line-width);
+  height: 22px;
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+.dept-trunk {
+  width: var(--organization-chart-line-width);
+  height: var(--organization-chart-trunk-height);
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+.dept-cascade-wrap {
+  align-self: flex-start;
+  /* Position cascade so its rail is at column center */
+  margin-left: calc(50% - (var(--organization-chart-line-width) / 2));
+}
+
+/* ===========================
+   Cascade (vertical tree of children)
+   =========================== */
+
+.cascade {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+}
+
+.cascade-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.cascade-row {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+}
+
+.cascade-connector {
+  width: var(--organization-chart-connector-width);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Top half of the vertical rail — always present */
+.cascade-connector::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 50%;
+  width: var(--organization-chart-line-width);
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+/* Horizontal connector to the box — always present */
+.cascade-connector::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: var(--organization-chart-line-width);
+  background: var(--organization-chart-line);
+  transform: translateY(-50%);
+  border-radius: 1px;
+}
+
+/* Bottom half of the vertical rail — only when non-last */
+.cascade-connector__v-bottom {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  bottom: 0;
+  width: var(--organization-chart-line-width);
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+/* Sub-cascade wrapper (children of this node) */
+.cascade-sub-wrapper {
+  position: relative;
+}
+
+/* Continuation of the vertical rail — for non-last items that have a sub-cascade */
+.cascade-continuation {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--organization-chart-line-width);
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
+
+/* Container that holds the sub-trunk + sub-cascade. Aligned with the parent box position. */
+.cascade-sub-block {
+  /* Offset so trunk and sub-cascade align with the box's left side */
+  margin-left: var(--organization-chart-connector-width);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cascade-sub-trunk {
+  width: var(--organization-chart-line-width);
+  height: 10px;
+  background: var(--organization-chart-line);
+  border-radius: 1px;
+}
