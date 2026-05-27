@@ -87,6 +87,31 @@ function Cascade({ nodes }: { nodes: TreeNode[] }) {
   );
 }
 
+function ExecutiveColumn({
+  tree,
+  isFirst,
+  isLast,
+}: {
+  tree: TreeNode;
+  isFirst: boolean;
+  isLast: boolean;
+}) {
+  return (
+    <div className="organization-chart-top__exec-col">
+      <div className="organization-chart-top__exec-bus-row">
+        <div
+          className={`organization-chart-top__exec-bus-half ${isFirst ? "is-transparent" : ""}`}
+        />
+        <div
+          className={`organization-chart-top__exec-bus-half ${isLast ? "is-transparent" : ""}`}
+        />
+      </div>
+      <div className="organization-chart-top__exec-drop" />
+      <Box title={tree.node.title} variant="executive" />
+    </div>
+  );
+}
+
 function DepartmentColumn({
   tree,
   isFirst,
@@ -149,11 +174,12 @@ export function OrganizationChart() {
             <>
               <div className="organization-chart-top__v-line" />
               <div className="organization-chart-top__exec-row">
-                {executives.map((exec) => (
-                  <Box
+                {executives.map((exec, idx) => (
+                  <ExecutiveColumn
                     key={exec.node.key}
-                    title={exec.node.title}
-                    variant="executive"
+                    tree={exec}
+                    isFirst={idx === 0}
+                    isLast={idx === executives.length - 1}
                   />
                 ))}
               </div>

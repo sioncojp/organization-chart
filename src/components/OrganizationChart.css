@@ -114,37 +114,39 @@
 
 .organization-chart-top__exec-row {
   display: flex;
-  align-items: stretch;
-  gap: 12px;
-  position: relative;
+  align-items: flex-start;
+  /* No gap so bus segments connect across columns */
 }
 
-.organization-chart-top__exec-row::before {
-  /* Horizontal bar connecting executive boxes at top */
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 25%;
-  right: 25%;
+.organization-chart-top__exec-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.organization-chart-top__exec-bus-row {
+  width: 100%;
+  height: var(--organization-chart-line-width);
+  display: flex;
+}
+
+.organization-chart-top__exec-bus-half {
+  flex: 1 1 0;
   height: var(--organization-chart-line-width);
   background: var(--organization-chart-line);
   border-radius: 1px;
 }
 
-.organization-chart-top__exec-row > .organization-chart-box {
-  position: relative;
+.organization-chart-top__exec-bus-half.is-transparent {
+  background: transparent;
 }
 
-.organization-chart-top__exec-row > .organization-chart-box::before {
-  /* Vertical drop from horizontal bar to each box */
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 50%;
+.organization-chart-top__exec-drop {
   width: var(--organization-chart-line-width);
-  height: 12px;
+  height: 14px;
   background: var(--organization-chart-line);
-  transform: translateX(-50%);
+  border-radius: 1px;
 }
 
 /* ===========================

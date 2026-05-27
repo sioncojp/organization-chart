@@ -1,5 +1,7 @@
 # 組織図 (Organization Chart)
 
+![組織図プレビュー](./docs/preview.png)
+
 JSON ベースで組織図を描画する React アプリケーションです。`key` / `parent` の親子関係を持つフラットな配列を渡すだけで、ヘッダー(CEO 等) → エグゼクティブ行 → 部門カラム → サブツリーのカスケード、までを自動レイアウトします。
 
 ## 技術スタック
@@ -73,11 +75,23 @@ pnpm preview
   "nodes": [
     { "key": 1, "parent": null, "title": "CEO\n山田 太郎" },
     { "key": 2, "parent": 1, "title": "COO\n田中 一郎", "type": "executive" },
-    { "key": 3, "parent": 1, "title": "営業本部" },
-    { "key": 301, "parent": 3, "title": "第一営業部" },
-    { "key": 3011, "parent": 301, "title": "営業サポート" }
+    { "key": 3, "parent": 1, "title": "CTO\n鈴木 花子", "type": "executive" },
+    { "key": 4, "parent": 1, "title": "CFO\n高橋 明子", "type": "executive" },
+    { "key": 5, "parent": 1, "title": "営業本部" },
+    { "key": 6, "parent": 1, "title": "コーポレート本部" },
+    { "key": 7, "parent": 1, "title": "開発本部" },
+    { "key": 501, "parent": 5, "title": "第一営業部" },
+    { "key": 5011, "parent": 501, "title": "営業サポート" },
+    { "key": 502, "parent": 5, "title": "第二営業部" },
+    { "key": 601, "parent": 6, "title": "総務部" },
+    { "key": 602, "parent": 6, "title": "法務部" },
+    { "key": 603, "parent": 6, "title": "経理部" },
+    { "key": 701, "parent": 7, "title": "バックエンド" },
+    { "key": 702, "parent": 7, "title": "フロントエンド" },
+    { "key": 703, "parent": 7, "title": "SRE" }
   ]
 }
+
 ```
 
 ### トップレベルのフィールド
